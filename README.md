@@ -45,6 +45,7 @@
 - 根目录 `答辩演示.html`：13 页全屏演示，代替 PPT。双击即可打开（file:// 可用，不需要服务器和网络）。
 - 操作：← → / 空格 / PageUp PageDown（翻页笔可用）翻页，F 全屏，Home/End 首尾页。
 - 动态页：选题页地图逐站画出行军线；设计概念页可拖动对比暮色与白天；第 5 页内嵌作品本身可直接操作；通道岔路口可现场点选；四站卡片点开即弹出详情页；小红电报逐字打出并盖“已译”章；结语页二维码指向线上地址。
+- 单文件版：`python3 present/build_single.py` 生成 `../deliver/薪火湘征-答辩演示.html`（约 6.7 MB，演示与整个作品都打进一个 HTML，不用解压，拷进 U 盘双击即可）。作品页面在运行时拼成 iframe srcdoc，页面间跳转由 present/single-loader.js 接管。
 - 文件：`present/deck.css`、`present/deck.js`、`present/img/`（截图）、`present/xh-present.woff2`（思源宋体 Heavy 子集，只含演示用字，改文字后需重新 pyftsubset）。
 
 ## 一、如何运行

@@ -189,7 +189,11 @@
   /* 5 现场演示：进入时才载入 */
   hooks[4] = { enter: function () {
     var f = slides[4].querySelector('iframe');
-    if (!f.getAttribute('src')) { f.setAttribute('src', f.getAttribute('data-src')); f.onload = function () { var ph = slides[4].querySelector('.ph'); if (ph) ph.style.display = 'none'; }; }
+    if (f.getAttribute('data-loaded')) return;
+    f.setAttribute('data-loaded', '1');
+    if (window.XH_LOAD) { window.XH_LOAD(f, f.getAttribute('data-page')); return; }
+    f.onload = function () { var ph = slides[4].querySelector('.ph'); if (ph) ph.style.display = 'none'; };
+    f.setAttribute('src', f.getAttribute('data-src'));
   } };
 
   /* 6 岔路口 */
@@ -209,8 +213,11 @@
   /* 7 详情页浮层 */
   var ovFrame = overlay.querySelector('iframe');
   var cards = slides[6].querySelectorAll('.card');
-  for (var k = 0; k < cards.length; k++) cards[k].addEventListener('click', function () { ovFrame.src = this.getAttribute('data-page'); overlay.classList.add('on'); });
-  function closeOverlay() { overlay.classList.remove('on'); ovFrame.src = 'about:blank'; }
+  function openPage(pg) { if (window.XH_LOAD) window.XH_LOAD(ovFrame, pg); else ovFrame.src = pg; overlay.classList.add('on'); }
+  for (var k = 0; k < cards.length; k++) cards[k].addEventListener('click', function () { openPage(this.getAttribute('data-page')); });
+  var openSite = document.getElementById('openSite');
+  if (openSite) openSite.onclick = function () { openPage('index'); };
+  function closeOverlay() { overlay.classList.remove('on'); ovFrame.removeAttribute('srcdoc'); ovFrame.src = 'about:blank'; }
   document.getElementById('closeOv').onclick = closeOverlay;
 
   /* 8 电报 */
