@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>《薪火·湘征》答辩演示 · 薪火相传队</title>
+<link rel="stylesheet" href="present/deck.css" />
+</head>
+<body>
+<div id="viewport">
+<div id="stage">
+
+  <!-- 1 封面 -->
+  <section class="slide night" data-title="封面">
+    <canvas id="sparks"></canvas>
+    <div class="cover-glow"></div>
+    <div class="cover-inner">
+      <div class="r fade" style="--d:0"><span class="kicker">计算机科学与工程学院第二十届网页设计大赛</span></div>
+      <div class="cover-title r" style="--d:1">薪火<span class="dot">·</span>湘征</div>
+      <div class="cover-sub r" style="--d:2">长征湖南段交互数字展</div>
+      <div class="cover-meta r" style="--d:3">薪火相传队　邓文杰　徐辉年</div>
+      <div class="code" id="coverCode" aria-label="青春.接过(薪火);"></div>
+    </div>
+  </section>
+
+  <!-- 2 选题 + 地图 -->
+  <section class="slide" data-title="选题">
+    <div class="split">
+      <div>
+        <div class="kicker r" style="--d:0">一 · 选题</div>
+        <h2 class="r" style="--d:1">长征的薪火<br />在三湘大地<br />点燃过两次</h2>
+        <div class="stations">
+          <div class="st r" style="--d:3" data-i="0"><b>汝城</b><span><em>1934.11</em>沙洲村“半条被子”</span></div>
+          <div class="st r" style="--d:4" data-i="1"><b>湘江</b><span><em>1934.11—12</em>突破第四道封锁线</span></div>
+          <div class="st r" style="--d:5" data-i="2"><b>通道</b><span><em>1934.12</em>转兵贵州，关键的转向</span></div>
+          <div class="st r" style="--d:6" data-i="3"><b>桑植</b><span><em>1935.11</em>红二、六军团誓师出发</span></div>
+        </div>
+      </div>
+      <div class="r fade" style="--d:2"><div id="map"></div></div>
+    </div>
+    <div class="foot"><span>常见的长征地图从瑞金直接跳到遵义，湖南段几乎是空白——我们就在湖南读书</span></div>
+  </section>
+
+  <!-- 3 设计概念 -->
+  <section class="slide" data-title="设计概念">
+    <div class="kicker r" style="--d:0">二 · 设计概念</div>
+    <h2 class="r" style="--d:1">暮色 · 破晓：滚动就是时间在走</h2>
+    <div class="concept">
+      <div class="wipe r zoom" style="--d:2" id="wipe" tabindex="0" aria-label="拖动对比：1934年的暮色与2026年的白天">
+        <img src="present/img/relay.jpg" alt="2026年的白天：青春接力" />
+        <img class="top" src="present/img/home-night.jpg" alt="1934年的暮色：首页" />
+        <span class="tag l">1934 · 暮色</span><span class="tag rt">2026 · 天亮了</span>
+        <div class="handle"></div>
+      </div>
+      <div>
+        <p class="r" style="--d:3"><b>首页是 1934 年的暮色。</b>薪火是画面里最亮的光，行军线随滚动一笔笔画出。</p>
+        <p class="r" style="--d:4"><b>走完湖南段，天亮了。</b>进入 2026 年的白天：问答、接力、关于我们。</p>
+        <p class="r" style="--d:5"><b>“码承”落在实处。</b>首页逐字打出一行真的能运行的 JavaScript。</p>
+        <p class="r" style="--d:6;font-size:24px">← 可以拖动画面中间的分割线</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 结构 -->
+  <section class="slide" data-title="页面结构">
+    <div class="kicker r" style="--d:0">三 · 页面结构</div>
+    <h2 class="r" style="--d:1">一个首页，四个节点详情页，三级深度</h2>
+    <div class="tree" id="tree">
+      <svg viewBox="0 0 1680 760" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M840 110 C840 220 200 200 200 290" /><path d="M840 110 C840 220 520 200 520 290" />
+        <path d="M840 110 L840 290" /><path d="M840 110 C840 220 1160 200 1160 290" /><path d="M840 110 C840 220 1480 200 1480 290" />
+        <path d="M520 380 C520 480 160 470 160 560" /><path d="M520 380 C520 480 400 470 400 560" />
+        <path d="M520 380 C520 480 640 470 640 560" /><path d="M520 380 C520 480 880 470 880 560" />
+      </svg>
+      <div class="node root r fade" style="--d:1;left:840px;top:70px"><b>薪火·湘征</b><span>index.html</span></div>
+      <div class="node r fade" style="--d:3;left:200px;top:335px"><b>启程</b><span>暮色 · 行军线 · 火星</span></div>
+      <div class="node r fade" style="--d:4;left:520px;top:335px"><b>湘征地图</b><span>四站 · 岔路口 · 点亮火种</span></div>
+      <div class="node r fade" style="--d:5;left:840px;top:335px"><b>薪火问答</b><span>AI 讲解员“小红”</span></div>
+      <div class="node r fade" style="--d:6;left:1160px;top:335px"><b>青春接力</b><span>写目标 · 生成海报</span></div>
+      <div class="node r fade" style="--d:7;left:1480px;top:335px"><b>关于我们</b><span>分工 · 技术 · 37 条来源</span></div>
+      <div class="node leaf r fade" style="--d:8;left:160px;top:600px"><b>汝城沙洲</b></div>
+      <div class="node leaf r fade" style="--d:9;left:400px;top:600px"><b>湘江战役</b></div>
+      <div class="node leaf r fade" style="--d:10;left:640px;top:600px"><b>通道转兵</b></div>
+      <div class="node leaf r fade" style="--d:11;left:880px;top:600px"><b>桑植出发</b></div>
+      <div class="r fade" style="--d:12;position:absolute;left:1120px;top:560px;width:560px;font-size:27px;line-height:1.7;color:var(--ink-soft)">每个详情页都有：历史经过、时间轴、位置小地图、人物小卡、今天的纪念馆，以及从衡阳出发怎么去。</div>
+    </div>
+  </section>
+
+  <!-- 5 现场演示 -->
+  <section class="slide" data-title="现场演示">
+    <div class="kicker r" style="--d:0">四 · 现场演示</div>
+    <h2 class="r" style="--d:1">这就是作品本身，可以直接操作</h2>
+    <div class="live">
+      <div class="framebox r zoom" style="--d:2">
+        <div class="ph">正在载入作品…</div>
+        <iframe class="frame" data-src="index.html" title="《薪火·湘征》作品首页"></iframe>
+      </div>
+      <ul class="tips">
+        <li class="r" style="--d:3"><b>在画面里滚动</b>行军线一路画到湖南四站</li>
+        <li class="r" style="--d:4"><b><kbd>空格</kbd> 自动播放</b>点一下画面再按；<kbd>←</kbd><kbd>→</kbd> 切换章节</li>
+        <li class="r" style="--d:5"><b>回到幻灯片</b>点画面外的空白处，再按方向键</li>
+        <li class="r" style="--d:6"><a class="btn" href="index.html" target="_blank" rel="noopener">全屏打开作品</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6 通道岔路口 -->
+  <section class="slide night" data-title="通道岔路口">
+    <div class="kicker r" style="--d:0">五 · 通道岔路口</div>
+    <h2 class="r" style="--d:1">1934 年 12 月，通道。如果你来选——</h2>
+    <p class="lead r" style="--d:2">作品里，观众要亲手做一次选择，地图会即时画出所选方向。请老师选一次。</p>
+    <div class="fork">
+      <button class="choice r" style="--d:3" data-k="north">
+        <b>北上湘西</b><small>按原计划，去会合红二、六军团</small>
+        <div class="res">国民党军已在湘西布下五六倍于红军的重兵，正等着红军北上。</div>
+      </button>
+      <button class="choice r" style="--d:4" data-k="west">
+        <b>西进贵州</b><small>转向敌人力量薄弱的方向</small>
+        <div class="res">12 月 12 日通道会议，毛泽东主张转向贵州，得到多数与会者赞同，红军随即西进；12 月 18 日黎平会议正式确定这一转变。</div>
+      </button>
+    </div>
+    <div class="verdict" id="verdict">历史的回答：西进贵州。这次转向，为遵义会议的召开创造了条件。</div>
+  </section>
+
+  <!-- 7 四站详情 -->
+  <section class="slide" data-title="节点详情">
+    <div class="kicker r" style="--d:0">六 · 节点详情页</div>
+    <h2 class="r" style="--d:1">四个地方，每一句史实都有出处</h2>
+    <div class="cards">
+      <button class="card r" style="--d:2" data-page="pages/rucheng.html"><img src="assets/photos/rucheng.jpg" alt="汝城县沙洲瑶族村新貌" /><div class="cb"><em>1934.11 · 汝城</em><b>半条被子</b><p>三位女红军把仅有的一条被子剪下一半，留给了村民徐解秀。</p><div class="open">打开详情页 →</div></div></button>
+      <button class="card r" style="--d:3" data-page="pages/xiangjiang.html"><img src="assets/photos/xiangjiang.jpg" alt="红军长征湘江战役纪念馆" /><div class="cb"><em>1934.11—12 · 湘江</em><b>血战湘江</b><p>苦战五昼夜，突破第四道封锁线，这是长征以来最壮烈的一战。</p><div class="open">打开详情页 →</div></div></button>
+      <button class="card r" style="--d:4" data-page="pages/tongdao.html"><img src="assets/photos/tongdao.jpg" alt="通道转兵会议旧址恭城书院" /><div class="cb"><em>1934.12 · 通道</em><b>通道转兵</b><p>放弃北上湘西，转向贵州，跳出敌人预设的包围圈。</p><div class="open">打开详情页 →</div></div></button>
+      <button class="card r" style="--d:5" data-page="pages/sangzhi.html"><img src="assets/photos/sangzhi.jpg" alt="红二方面军长征出发地纪念馆" /><div class="cb"><em>1935.11 · 桑植</em><b>桑植出发</b><p>贺龙、任弼时等率红二、六军团在刘家坪誓师出发。</p><div class="open">打开详情页 →</div></div></button>
+    </div>
+    <p class="credit r fade" style="--d:6">图片：汝城——郴州日报记者陈红军、李成义、邓智华；湘江——N509FZ，Wikimedia Commons，CC BY-SA 4.0；通道——检察日报记者朱书慧、张吟丰；桑植——湖南红网“湖南红色记忆”。转载自新闻报道，仅用于校内比赛非商业展示，原文链接见作品详情页图注。</p>
+  </section>
+
+  <!-- 8 小红问答 -->
+  <section class="slide" data-title="薪火问答">
+    <div class="kicker r" style="--d:0">七 · 薪火问答</div>
+    <h2 class="r" style="--d:1">给 AI 讲解员“小红”发一封电报</h2>
+    <div class="telegram r zoom" style="--d:2">
+      <div class="tg-head"><span>薪火电报局</span><span>来电 · 本地检索 · 离线可用</span></div>
+      <div class="tg-q"><b>问：</b>什么是通道转兵？</div>
+      <div class="tg-a" id="tgA"></div>
+      <div class="tg-note">本地中文分词 + TF-IDF 检索，只从 52 条已核实的知识里作答，不会编造。</div>
+      <div class="stamp" id="stamp">已译</div>
+    </div>
+  </section>
+
+  <!-- 9 青春接力 -->
+  <section class="slide" data-title="青春接力">
+    <div class="kicker r" style="--d:0">八 · 青春接力</div>
+    <h2 class="r" style="--d:1">从看历史，到接过薪火</h2>
+    <div class="relay">
+      <img class="shot r zoom" style="--d:2" src="present/img/relay.jpg" alt="青春接力页面" />
+      <div>
+        <p class="lead r" style="--d:3;margin-top:0">写下自己的“新长征”目标，Canvas 实时生成一张 1080×1440 的专属海报；地图上点亮过的站，会画成实心火点。</p>
+        <img class="poster r" style="--d:4;margin-top:40px" src="present/img/poster.jpg" alt="接力海报样张" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 技术 -->
+  <section class="slide" data-title="技术实现">
+    <div class="kicker r" style="--d:0">九 · 技术实现</div>
+    <h2 class="r" style="--d:1">纯静态网页，双击就能离线运行</h2>
+    <div class="nums">
+      <div class="num r" style="--d:2"><b data-n="4">0</b><span>站</span><small>滚动叙事地图</small></div>
+      <div class="num r" style="--d:3"><b data-n="3">0</b><span>级页面深度</span><small>首页 · 地图 · 详情</small></div>
+      <div class="num r" style="--d:4"><b data-n="37">0</b><span>条史料来源</span><small>党史研究院、人民网、新华网、纪念馆</small></div>
+      <div class="num r" style="--d:5"><b data-n="52">0</b><span>条已核实知识</span><small>供“小红”检索作答</small></div>
+      <div class="num r" style="--d:6"><b data-n="0">0</b><span>需要安装</span><small>不用服务器，不用联网</small></div>
+    </div>
+    <div class="stack r fade" style="--d:7">
+      <span>HTML5 · CSS Grid</span><span>原生 JavaScript</span><span>GSAP + ScrollTrigger</span><span>ECharts 5 · GeoJSON</span><span>scrollama</span><span>Canvas 2D 粒子与海报</span><span>TF-IDF 本地检索</span><span>响应式 · 键盘可操作 · 防 XSS · 自动化测试</span>
+    </div>
+  </section>
+
+  <!-- 11 严谨 -->
+  <section class="slide" data-title="严谨与声明">
+    <div class="kicker r" style="--d:0">十 · 严谨与声明</div>
+    <h2 class="r" style="--d:1">史料可查，素材有源，AI 使用透明</h2>
+    <div class="cols">
+      <ul class="pts">
+        <li class="r" style="--d:2"><b>37 条史料来源</b><span>对照中共中央党史和文献研究院、人民网、新华网、纪念馆官网核对；有争议的地方在正文里注明。</span></li>
+        <li class="r" style="--d:3"><b>素材注明出处</b><span>新闻实景图注明作者和原文链接；湘江一张为 CC BY-SA 4.0。</span></li>
+        <li class="r" style="--d:4"><b>AI 使用声明</b><span>AI 助手 Hark 用于资料检索整理、部分代码与视觉评审；史料文字和图片都不是 AI 生成的。</span></li>
+      </ul>
+      <img class="r zoom" style="--d:3" src="present/img/about.jpg" alt="关于我们页面" />
+    </div>
+  </section>
+
+  <!-- 12 实用价值 -->
+  <section class="slide" data-title="实用价值">
+    <div class="kicker r" style="--d:0">十一 · 实用价值</div>
+    <h2 class="r" style="--d:1">一堂拿去就能上的红色教育课</h2>
+    <div class="grid4">
+      <div class="r" style="--d:2"><b>思政课与党团日</b><p>投影就能讲：自动播放加章节跳转，十分钟走完湖南段。</p></div>
+      <div class="r" style="--d:3"><b>纪念馆与研学</b><p>详情页附今天的纪念馆和从衡阳出发的交通，可以当出发前的预习。</p></div>
+      <div class="r" style="--d:4"><b>不挑设备</b><p>离线可运行，电脑和手机都适配，扫码就能参与接力。</p></div>
+      <div class="r" style="--d:5"><b>容易扩展</b><p>知识库和节点数据是独立文件，新增一站只需要加数据。</p></div>
+    </div>
+  </section>
+
+  <!-- 13 结语 -->
+  <section class="slide night" data-title="结语">
+    <canvas id="sparks2"></canvas>
+    <div class="end">
+      <div>
+        <div class="big r" style="--d:0">青春.接过(薪火);</div>
+        <p class="r" style="--d:2">一行能运行的代码，是我们对<br />“码承长征薪火，页绘青春征途”的回答。</p>
+        <div class="thanks r" style="--d:4">谢谢各位老师</div>
+      </div>
+      <div class="qr r zoom" style="--d:3"><div id="qr"></div><span>扫码在线体验</span></div>
+    </div>
+  </section>
+
+  <div id="overlay"><button class="btn close" id="closeOv">关闭 Esc</button><iframe title="节点详情页"></iframe></div>
+  <div id="bar"><i></i></div>
+  <div id="pageno"></div>
+  <div id="nav"><button id="prev" aria-label="上一页">‹</button><button id="next" aria-label="下一页">›</button><button id="fs" aria-label="全屏">⛶</button></div>
+</div>
+</div>
+<div id="hint">← → 或 空格翻页 · F 全屏 · 翻页笔可用</div>
+
+<script src="vendor/echarts.min.js"></script>
+<script src="vendor/qrcode-generator.js"></script>
+<script src="data/hunan.js"></script>
+<script src="data/neighbors.js"></script>
+<script src="present/deck.js"></script>
+</body>
+</html>

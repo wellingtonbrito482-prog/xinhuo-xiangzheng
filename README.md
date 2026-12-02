@@ -40,6 +40,13 @@
 
 ---
 
+## 零点八、答辩演示 HTML（2026-12-02）
+
+- 根目录 `答辩演示.html`：13 页全屏演示，代替 PPT。双击即可打开（file:// 可用，不需要服务器和网络）。
+- 操作：← → / 空格 / PageUp PageDown（翻页笔可用）翻页，F 全屏，Home/End 首尾页。
+- 动态页：选题页地图逐站画出行军线；设计概念页可拖动对比暮色与白天；第 5 页内嵌作品本身可直接操作；通道岔路口可现场点选；四站卡片点开即弹出详情页；小红电报逐字打出并盖“已译”章；结语页二维码指向线上地址。
+- 文件：`present/deck.css`、`present/deck.js`、`present/img/`（截图）、`present/xh-present.woff2`（思源宋体 Heavy 子集，只含演示用字，改文字后需重新 pyftsubset）。
+
 ## 一、如何运行
 
 > **v2.1 起：解压后直接双击 `index.html` 即可打开**（file:// 下也能用，无需服务器）。做法：自己的 ES Module 源码用 esbuild 打成经典脚本 `js/bundle-main.js` / `js/bundle-detail.js`（改源码后运行 `tools/build.sh` 重新打包）；地图与知识库 JSON 另存为 `data/*.js`、`js/data/kb.js` 预挂到 `window.__XH_DATA`；标题字体以 base64 内嵌在 CSS 里。下面的本地服务器方式仍可用。
